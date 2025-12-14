@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  specify:
+    build: .
+    volumes:
+      # Named volume for project storage (files will be stored in Docker volumes, not local filesystem)
+      - specify-projects:/home/specify/projects
+    working_dir: /home/specify
+    command: specify --help
+    # Add network configuration to allow access to local ML services like Ollama or ML Studio
+    network_mode: "host"
+
+volumes:
+  specify-projects:
+    driver: local
